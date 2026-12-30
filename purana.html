@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Purana</title>
+<style>body{margin:0 auto;max-width:800px;padding:20px 16px 120px;font-family:system-ui,sans-serif;background:#fff8ec;color:#2b1d4a;line-height:1.8}a,button{color:#b84a00}button{font:inherit;margin:3px;padding:6px 14px;border-radius:20px;border:1px solid #b84a00;background:#fff}#text{white-space:pre-wrap}</style></head><body>
+<a href="index.html">← Home</a><h1 id="t"></h1><p id="about"></p><nav id="n"></nav><div id="text"></div>
+<div id="c" hidden>Allow analytics? <button id="y">Allow</button></div>
+<script>
+window.dataLayer=window.dataLayer||[];
+function loadGA(){on=true;dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-N2QN6LGM';document.head.appendChild(s)}
+function track(n,p){if(on)dataLayer.push({event:n,...p})}
+const q=new URLSearchParams(location.search),p=(q.get('p')||'vishnu').replace(/[^a-z-]/g,'');
+let on=false,c=null;try{c=localStorage.getItem('ok')}catch(e){}
+const $=i=>document.getElementById(i);
+const name=p.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')+(p.includes('-')?'':' Purana');
+document.title=$('t').textContent=name;
+const about={vishnu:'Told mainly as a dialogue between Parashara and Maitreya, in six parts (amshas).','vishnu-sahasranama':'The thousand names of Vishnu, from the Mahabharata.','lalita-sahasranama':'The thousand names of Lalita, traditionally placed in the Brahmanda Purana.','shiva-sahasranama':'The thousand names of Shiva. Several versions exist.'};
+$('about').textContent=about[p]||'';
+async function load(l){
+  $('text').textContent='Loading…';
+  try{const r=await fetch('texts/'+p+'-'+l+'.txt');if(!r.ok)throw 0;$('text').textContent=await r.text()}
+  catch(e){$('text').textContent='Text not added yet. Upload texts/'+p+'-'+l+'.txt'}
+}
+for(const [l,n] of [['en','English'],['te','తెలుగు'],['ta','தமிழ்'],['kn','ಕನ್ನಡ'],['mr','मराठी']]){const b=document.createElement('button');b.textContent=n;b.onclick=()=>load(l);$('n').appendChild(b)}
+load(['en','te','ta','kn','mr'].includes(q.get('lang'))?q.get('lang'):'en');
+if(c==='yes')loadGA();else if(!c)$('c').hidden=false;
+$('y').onclick=()=>{try{localStorage.setItem('ok','yes')}catch(e){}$('c').hidden=true;loadGA()};
+</script></body></html>
